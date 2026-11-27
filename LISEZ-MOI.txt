@@ -1,0 +1,28 @@
+RECALL — application indépendante de révision verticale
+
+INSTALLATION
+1. Décompresser ce ZIP sur un ordinateur ou dans Fichiers.
+2. Créer un nouveau dépôt GitHub, par exemple recall-flashcards, et y déposer
+   index.html, manifest.webmanifest, sw.js, icon-192.png et icon-512.png à la racine.
+3. Dans Settings > Pages, choisir Deploy from a branch, main, / (root), Save.
+4. Ouvrir l'adresse HTTPS affichée par GitHub Pages dans Safari sur l'iPhone.
+5. Partager > Sur l'écran d'accueil. Puis se connecter avec le même email et
+   mot de passe que dans Flashcards. Ne communique jamais ton mot de passe ici.
+
+FONCTIONNEMENT
+- La configuration publique Supabase est celle du dépôt Flashcards existant.
+- Authentification par email et mot de passe auprès du même serveur.
+- Lecture seule des cartes synchronisées du compte (la politique RLS existante
+  doit être active). Aucun enregistrement ni suppression dans la base originale.
+- Les évaluations Recall restent sur cet appareil, séparées par compte.
+- Il faut une connexion Internet pour charger les cartes et les formules KaTeX.
+- La session de connexion est gardée en mémoire jusqu'à fermeture/rechargement.
+- Les copies Récap sont écartées pour éviter les doublons. Les filtres d'échéance
+  lisent les échéances existantes, sans reproduire exactement les quotas SRS.
+- Les commandes chimiques mhchem, macros personnalisées, images externes et
+  certains styles/diagrammes importés peuvent ne pas être rendus à l'identique.
+
+TESTS
+Interface et flux de connexion/lecture testés avec un serveur simulé dans Chromium.
+Connexion au compte réel, rendu KaTeX en ligne et installation Safari non testés.
+L'application n'est pas encore publiée en ligne.
